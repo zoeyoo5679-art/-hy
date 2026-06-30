@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 장르 3Depth 분류표</title>
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f5f7fa;
+            color: #333d4b;
+            line-height: 1.6;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 26px;
+            color: #191f28;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: #8b95a1;
+            margin-bottom: 32px;
+        }
+        .card {
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #191f28;
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: #3182f6;
+            border-radius: 2px;
+        }
+        /* 1. 드롭다운 스타일 */
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid #e5e8eb;
+            border-radius: 10px;
+            background-color: #fff;
+            outline: none;
+            color: #333d4b;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        select:focus {
+            border-color: #3182f6;
+        }
+        select option:disabled {
+            color: #b0b8c1;
+            font-weight: 600;
+            background-color: #f9fafb;
+        }
+        /* 2. 트리뷰 스타일 */
+        details {
+            margin-bottom: 10px;
+        }
+        summary {
+            font-weight: 600;
+            padding: 10px 14px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+            cursor: pointer;
+            list-style: none;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+        summary:hover {
+            background-color: #edf0f5;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::before {
+            content: '▶ ';
+            font-size: 11px;
+            color: #8b95a1;
+            margin-right: 8px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        details[open] > summary::before {
+            transform: rotate(90deg);
+        }
+        .depth-2 {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+        .depth-3-list {
+            list-style: none;
+            padding-left: 20px;
+            margin: 6px 0 14px 0;
+        }
+        .depth-3-list li {
+            padding: 6px 12px;
+            background: #f2f4f6;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #4e5968;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>게임 장르 3Depth 분류 시스템</h1>
+    <div class="subtitle">PC · 모바일 · 콘솔 통합 인덱스</div>
+
+    <div class="card">
+        <h2>드롭다운 메뉴 적용 형태 (Select Box)</h2>
+        <select name="game_genre" id="genreSelect">
+            <option value="" disabled selected>선택해주세요</option>
+            
+            <option value="" disabled>1. RPG (롤플레잉)</option>
+            <option value="" disabled>&nbsp;&nbsp;1.1. 액션 RPG (Action RPG)</option>
+            <option value="hack_and_slash">&nbsp;&nbsp;&nbsp;&nbsp;1.1.1. 핵앤슬래시 (Hack and Slash)</option>
+            <option value="soulslike">&nbsp;&nbsp;&nbsp;&nbsp;1.1.2. 소울라이크 (Soulslike)</option>
+            <option value="" disabled>&nbsp;&nbsp;1.2. MMORPG (대규모 다중 접속)</option>
+            <option value="theme_park">&nbsp;&nbsp;&nbsp;&nbsp;1.2.1. 테마파크형 (Theme-park)</option>
+            <option value="sandbox_rpg">&nbsp;&nbsp;&nbsp;&nbsp;1.2.2. 샌드박스형 (Sandbox)</option>
+            <option value="" disabled>&nbsp;&nbsp;1.3. 전략/턴제 RPG (Strategy/Turn-based)</option>
+            <option value="srpg">&nbsp;&nbsp;&nbsp;&nbsp;1.3.1. SRPG (시뮬레이션 RPG)</option>
+            <option value="jrpg">&nbsp;&nbsp;&nbsp;&nbsp;1.3.2. JRPG / 전통 턴제</option>
+            <option value="collection_rpg">&nbsp;&nbsp;&nbsp;&nbsp;1.3.3. 수집형 RPG (Character Collection)</option>
+            <option value="" disabled>&nbsp;&nbsp;1.4. 로그라이크/라이트 (Roguelike/lite)</option>
+            <option value="dungeon_crawler">&nbsp;&nbsp;&nbsp;&nbsp;1.4.1. 던전 크롤러 (Dungeon Crawler)</option>
+            <option value="deckbuilding_rogue">&nbsp;&nbsp;&nbsp;&nbsp;1.4.2. 덱빌딩 로그라이크 (Deckbuilding)</option>
+
+            <option value="" disabled>2. Action (액션)</option>
+            <option value="" disabled>&nbsp;&nbsp;2.1. 슈팅 (Shooter)</option>
+            <option value="fps">&nbsp;&nbsp;&nbsp;&nbsp;2.1.1. FPS (1인칭 슈팅)</option>
+            <option value="tps">&nbsp;&nbsp;&nbsp;&nbsp;2.1.2. TPS (3인칭 슈팅)</option>
+            <option value="looter_shooter">&nbsp;&nbsp;&nbsp;&nbsp;2.1.3. 루트 슈터 (Looter Shooter)</option>
+            <option value="bullet_hell">&nbsp;&nbsp;&nbsp;&nbsp;2.1.4. 탄막 슈팅 (Bullet Hell)</option>
+            <option value="" disabled>&nbsp;&nbsp;2.2. 대전/격투 (Fighting)</option>
+            <option value="classic_fighting">&nbsp;&nbsp;&nbsp;&nbsp;2.2.1. 전통 격투 (2D/3D Fighting)</option>
+            <option value="brawler">&nbsp;&nbsp;&nbsp;&nbsp;2.2.2. 난투형 액션 (Brawler / Smash)</option>
+            <option value="beat_em_up">&nbsp;&nbsp;&nbsp;&nbsp;2.2.3. 벨트스크롤 (Beat 'em up)</option>
+            <option value="" disabled>&nbsp;&nbsp;2.3. 서바이벌 액션 (Survival Action)</option>
+            <option value="battle_royale">&nbsp;&nbsp;&nbsp;&nbsp;2.3.1. 배틀로얄 (Battle Royale)</option>
+            <option value="open_world_survival">&nbsp;&nbsp;&nbsp;&nbsp;2.3.2. 오픈월드 생존 (Open-world Survival)</option>
+
+            <option value="" disabled>3. Strategy (전략)</option>
+            <option value="" disabled>&nbsp;&nbsp;3.1. 실시간 전략 (RTS)</option>
+            <option value="classic_rts">&nbsp;&nbsp;&nbsp;&nbsp;3.1.1. 전통 RTS (Classic RTS)</option>
+            <option value="moba">&nbsp;&nbsp;&nbsp;&nbsp;3.1.2. AOS / MOBA</option>
+            <option value="" disabled>&nbsp;&nbsp;3.2. 턴제 전략 (TBS)</option>
+            <option value="four_x">&nbsp;&nbsp;&nbsp;&nbsp;3.2.1. 4X (탐험·확장·착취·섬멸)</option>
+            <option value="tactical_combat">&nbsp;&nbsp;&nbsp;&nbsp;3.2.2. 전술 전투 (Tactical Combat)</option>
+            <option value="" disabled>&nbsp;&nbsp;3.3. 디펜스/오펜스 (Defense/Offense)</option>
+            <option value="tower_defense">&nbsp;&nbsp;&nbsp;&nbsp;3.3.1. 타워 디펜스 (Tower Defense)</option>
+            <option value="auto_battler">&nbsp;&nbsp;&nbsp;&nbsp;3.3.2. 오토배틀러 (Auto Battler)</option>
+
+            <option value="" disabled>4. Adventure (어드벤처)</option>
+            <option value="" disabled>&nbsp;&nbsp;4.1. 스토리 어드벤처 (Story Adventure)</option>
+            <option value="interactive_movie">&nbsp;&nbsp;&nbsp;&nbsp;4.1.1. 인터랙티브 무비</option>
+            <option value="visual_novel">&nbsp;&nbsp;&nbsp;&nbsp;4.1.2. 비주얼 노벨</option>
+            <option value="point_and_click">&nbsp;&nbsp;&nbsp;&nbsp;4.1.3. 포인트 앤 클릭</option>
+            <option value="" disabled>&nbsp;&nbsp;4.2. 액션 어드벤처 (Action Adventure)</option>
+            <option value="open_world_adv">&nbsp;&nbsp;&nbsp;&nbsp;4.2.1. 샌드박스/오픈월드</option>
+            <option value="metroidvania">&nbsp;&nbsp;&nbsp;&nbsp;4.2.2. 메트로배니아</option>
+            <option value="" disabled>&nbsp;&nbsp;4.3. 공포/퍼즐 어드벤처 (Horror/Puzzle)</option>
+            <option value="survival_horror">&nbsp;&nbsp;&nbsp;&nbsp;4.3.1. 서바이벌 호러</option>
+            <option value="mystery_puzzle">&nbsp;&nbsp;&nbsp;&nbsp;4.3.2. 방탈출/추리</option>
+
+            <option value="" disabled>5. Simulation (시뮬레이션)</option>
+            <option value="" disabled>&nbsp;&nbsp;5.1. 경영/건설 (Management/Builder)</option>
+            <option value="city_builder">&nbsp;&nbsp;&nbsp;&nbsp;5.1.1. 도시 건설 (City Builder)</option>
+            <option value="tycoon">&nbsp;&nbsp;&nbsp;&nbsp;5.1.2. 타이쿤/경영 (Tycoon)</option>
+            <option value="" disabled>&nbsp;&nbsp;5.2. 생활/육성 (Life/Raising)</option>
+            <option value="farming_sim">&nbsp;&nbsp;&nbsp;&nbsp;5.2.1. 농장/생활 시뮬레이션</option>
+            <option value="raising_sim">&nbsp;&nbsp;&nbsp;&nbsp;5.2.2. 연애/캐릭터 육성</option>
+            <option value="" disabled>&nbsp;&nbsp;5.3. 조종/메카닉 (Vehicle Sim)</option>
+            <option value="flight_sim">&nbsp;&nbsp;&nbsp;&nbsp;5.3.1. 비행 시뮬레이터</option>
+            <option value="racing_sim_real">&nbsp;&nbsp;&nbsp;&nbsp;5.3.2. 리얼 레이싱 시뮬레이터</option>
+
+            <option value="" disabled>6. Sports/Racing (스포츠/레이싱)</option>
+            <option value="" disabled>&nbsp;&nbsp;6.1. 스포츠 (Sports)</option>
+            <option value="traditional_sports">&nbsp;&nbsp;&nbsp;&nbsp;6.1.1. 구기/전통 스포츠</option>
+            <option value="extreme_sports">&nbsp;&nbsp;&nbsp;&nbsp;6.1.2. 익스트림 스포츠</option>
+            <option value="" disabled>&nbsp;&nbsp;6.2. 캐주얼 레이싱 (Casual Racing)</option>
+            <option value="kart_racing">&nbsp;&nbsp;&nbsp;&nbsp;6.2.1. 카트 레이싱</option>
+            <option value="arcade_racing">&nbsp;&nbsp;&nbsp;&nbsp;6.2.2. 아케이드 레이싱</option>
+
+            <option value="" disabled>7. Puzzle/Casual/Board (퍼즐/캐주얼/보드)</option>
+            <option value="" disabled>&nbsp;&nbsp;7.1. 아케이드/퍼즐 (Arcade/Puzzle)</option>
+            <option value="match_3">&nbsp;&nbsp;&nbsp;&nbsp;7.1.1. 매치3 (Match 3)</option>
+            <option value="logic_puzzle">&nbsp;&nbsp;&nbsp;&nbsp;7.1.2. 물리/로직 퍼즐</option>
+            <option value="rhythm_action">&nbsp;&nbsp;&nbsp;&nbsp;7.1.3. 리듬 액션 (Rhythm)</option>
+            <option value="" disabled>&nbsp;&nbsp;7.2. 테이블탑 (Tabletop)</option>
+            <option value="tcg_ccg">&nbsp;&nbsp;&nbsp;&nbsp;7.2.1. TCG/CCG (카드게임)</option>
+            <option value="digital_board">&nbsp;&nbsp;&nbsp;&nbsp;7.2.2. 디지털 보드게임</option>
+            <option value="social_deduction">&nbsp;&nbsp;&nbsp;&nbsp;7.2.3. 소셜 디덕션 (마피아류)</option>
+            <option value="" disabled>&nbsp;&nbsp;7.3. 방치형/하이퍼 캐주얼 (Idle/Hyper Casual)</option>
+            <option value="idle_rpg">&nbsp;&nbsp;&nbsp;&nbsp;7.3.1. 방치형 RPG</option>
+            <option value="clicker">&nbsp;&nbsp;&nbsp;&nbsp;7.3.2. 클리커 게임</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h2>시각적 확인용 트리 구조 (Expandable Tree)</h2>
+        
+        <details>
+            <summary>1. RPG (롤플레잉)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>1.1. 액션 RPG (Action RPG)</summary>
+                    <ul class="depth-3-list">
+                        <li>1.1.1. 핵앤슬래시 (Hack and Slash)</li>
+                        <li>1.1.2. 소울라이크 (Soulslike)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>1.2. MMORPG (대규모 다중 접속)</summary>
+                    <ul class="depth-3-list">
+                        <li>1.2.1. 테마파크형 (Theme-park)</li>
+                        <li>1.2.2. 샌드박스형 (Sandbox)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>1.3. 전략/턴제 RPG (Strategy/Turn-based)</summary>
+                    <ul class="depth-3-list">
+                        <li>1.3.1. SRPG (시뮬레이션 RPG)</li>
+                        <li>1.3.2. JRPG / 전통 턴제 (Classic Turn-based)</li>
+                        <li>1.3.3. 수집형 RPG (Character Collection)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>1.4. 로그라이크/라이트 (Roguelike/lite)</summary>
+                    <ul class="depth-3-list">
+                        <li>1.4.1. 던전 크롤러 (Dungeon Crawler)</li>
+                        <li>1.4.2. 덱빌딩 로그라이크 (Deckbuilding)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>2. Action (액션)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>2.1. 슈팅 (Shooter)</summary>
+                    <ul class="depth-3-list">
+                        <li>2.1.1. FPS (1인칭 슈팅)</li>
+                        <li>2.1.2. TPS (3인칭 슈팅)</li>
+                        <li>2.1.3. 루트 슈터 (Looter Shooter)</li>
+                        <li>2.1.4. 탄막 슈팅 (Bullet Hell)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>2.2. 대전/격투 (Fighting)</summary>
+                    <ul class="depth-3-list">
+                        <li>2.2.1. 전통 격투 (2D/3D Fighting)</li>
+                        <li>2.2.2. 난투형 액션 (Brawler / Smash)</li>
+                        <li>2.2.3. 벨트스크롤 (Beat 'em up)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>2.3. 서바이벌 액션 (Survival Action)</summary>
+                    <ul class="depth-3-list">
+                        <li>2.3.1. 배틀로얄 (Battle Royale)</li>
+                        <li>2.3.2. 오픈월드 생존 (Open-world Survival)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>3. Strategy (전략)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>3.1. 실시간 전략 (RTS)</summary>
+                    <ul class="depth-3-list">
+                        <li>3.1.1. 전통 RTS (Classic RTS)</li>
+                        <li>3.1.2. AOS / MOBA</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>3.2. 턴제 전략 (TBS)</summary>
+                    <ul class="depth-3-list">
+                        <li>3.2.1. 4X (탐험·확장·착취·섬멸)</li>
+                        <li>3.2.2. 전술 전투 (Tactical Combat)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>3.3. 디펜스/오펜스 (Defense/Offense)</summary>
+                    <ul class="depth-3-list">
+                        <li>3.3.1. 타워 디펜스 (Tower Defense)</li>
+                        <li>3.3.2. 오토배틀러 (Auto Battler)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>4. Adventure (어드벤처)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>4.1. 스토리 어드벤처 (Story Adventure)</summary>
+                    <ul class="depth-3-list">
+                        <li>4.1.1. 인터랙티브 무비 (Interactive Movie)</li>
+                        <li>4.1.2. 비주얼 노벨 (Visual Novel)</li>
+                        <li>4.1.3. 포인트 앤 클릭 (Point and Click)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>4.2. 액션 어드벤처 (Action Adventure)</summary>
+                    <ul class="depth-3-list">
+                        <li>4.2.1. 샌드박스/오픈월드 (Sandbox/Open-world)</li>
+                        <li>4.2.2. 메트로배니아 (Metroidvania)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>4.3. 공포/퍼즐 어드벤처 (Horror/Puzzle)</summary>
+                    <ul class="depth-3-list">
+                        <li>4.3.1. 서바이벌 호러 (Survival Horror)</li>
+                        <li>4.3.2. 방탈출/추리 (Escape Room/Mystery)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>5. Simulation (시뮬레이션)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>5.1. 경영/건설 (Management/Builder)</summary>
+                    <ul class="depth-3-list">
+                        <li>5.1.1. 도시 건설 (City Builder)</li>
+                        <li>5.1.2. 타이쿤/경영 (Tycoon/Business)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>5.2. 생활/육성 (Life/Raising)</summary>
+                    <ul class="depth-3-list">
+                        <li>5.2.1. 농장/생활 시뮬레이션 (Farming/Life Sim)</li>
+                        <li>5.2.2. 연애/캐릭터 육성 (Dating/Raising Sim)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>5.3. 조종/메카닉 (Vehicle Sim)</summary>
+                    <ul class="depth-3-list">
+                        <li>5.3.1. 비행 시뮬레이터 (Flight Sim)</li>
+                        <li>5.3.2. 리얼 레이싱 시뮬레이터 (Racing Sim)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>6. Sports/Racing (스포츠/레이싱)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>6.1. 스포츠 (Sports)</summary>
+                    <ul class="depth-3-list">
+                        <li>6.1.1. 구기/전통 스포츠 (Traditional Sports)</li>
+                        <li>6.1.2. 익스트림 스포츠 (Extreme Sports)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>6.2. 캐주얼 레이싱 (Casual Racing)</summary>
+                    <ul class="depth-3-list">
+                        <li>6.2.1. 카트 레이싱 (Kart Racing)</li>
+                        <li>6.2.2. 아케이드 레이싱 (Arcade Racing)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+        <details>
+            <summary>7. Puzzle/Casual/Board (퍼즐/캐주얼/보드)</summary>
+            <div class="depth-2">
+                <details>
+                    <summary>7.1. 아케이드/퍼즐 (Arcade/Puzzle)</summary>
+                    <ul class="depth-3-list">
+                        <li>7.1.1. 매치3 (Match 3)</li>
+                        <li>7.1.2. 물리/로직 퍼즐 (Physics/Logic Puzzle)</li>
+                        <li>7.1.3. 리듬 액션 (Rhythm)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>7.2. 테이블탑 (Tabletop)</summary>
+                    <ul class="depth-3-list">
+                        <li>7.2.1. TCG/CCG (콜렉터블 카드)</li>
+                        <li>7.2.2. 디지털 보드게임 (Digital Board Game)</li>
+                        <li>7.2.3. 소셜 디덕션 (Social Deduction)</li>
+                    </ul>
+                </details>
+                <details>
+                    <summary>7.3. 방치형/하이퍼 캐주얼 (Idle/Hyper Casual)</summary>
+                    <ul class="depth-3-list">
+                        <li>7.3.1. 방치형 RPG (Idle RPG)</li>
+                        <li>7.3.2. 클리커 (Clicker)</li>
+                    </ul>
+                </details>
+            </div>
+        </details>
+
+    </div>
+
+</body>
+</html>
